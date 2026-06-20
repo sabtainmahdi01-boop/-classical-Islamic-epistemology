@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Athari Epistemological Framework</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --parchment: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --crimson: #7a1f1f;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--ink); color:var(--parchment); font-family:'EB Garamond',serif; min-height:100vh; overflow-x:hidden; }
+
+  header {
+    background:linear-gradient(180deg,#0d0b08 0%,#1a1410 100%);
+    border-bottom:1px solid var(--gold);
+    padding:3rem 2rem 2.5rem;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,0.08) 0%,transparent 70%); pointer-events:none; }
+  .arabic-header { font-size:1.9rem; color:var(--gold); letter-spacing:0.15em; margin-bottom:0.5rem; opacity:0.85; font-weight:300; }
+  h1 { font-family:'Cinzel',serif; font-size:clamp(1.3rem,3vw,2.1rem); font-weight:500; color:var(--parchment); letter-spacing:0.08em; line-height:1.3; margin-bottom:0.75rem; }
+  .subtitle { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.05rem; color:var(--gold); opacity:0.8; }
+
+  .tabs { display:flex; justify-content:center; gap:0; padding:0 2rem; background:#120f0a; border-bottom:1px solid rgba(201,168,76,0.2); flex-wrap:wrap; }
+  .tab { padding:0.85rem 1.6rem; font-family:'Cinzel',serif; font-size:0.78rem; letter-spacing:0.1em; color:rgba(245,240,232,0.5); cursor:pointer; border-bottom:2px solid transparent; transition:all 0.25s; user-select:none; white-space:nowrap; }
+  .tab:hover { color:var(--gold-light); }
+  .tab.active { color:var(--gold); border-bottom-color:var(--gold); }
+
+  main { max-width:1100px; margin:0 auto; padding:2.5rem 1.5rem 4rem; }
+  .view { display:none; }
+  .view.active { display:block; }
+
+  .tree-intro { text-align:center; margin-bottom:2.5rem; font-family:'Cormorant Garamond',serif; font-style:italic; color:rgba(245,240,232,0.6); font-size:0.95rem; }
+  .tree-container { display:flex; flex-direction:column; align-items:center; gap:0; }
+
+  .tree-root { background:linear-gradient(135deg,#1a1410,#2a1f14); border:1.5px solid var(--gold); border-radius:4px; padding:1.2rem 2.5rem; text-align:center; box-shadow:0 0 30px rgba(201,168,76,0.15),0 4px 20px rgba(0,0,0,0.5); cursor:pointer; transition:box-shadow 0.3s; }
+  .tree-root:hover { box-shadow:0 0 40px rgba(201,168,76,0.25),0 4px 20px rgba(0,0,0,0.5); }
+  .tree-root .node-label { font-family:'Cinzel',serif; font-size:1rem; letter-spacing:0.12em; color:var(--gold); }
+  .tree-root .node-arabic { font-size:1.3rem; color:rgba(201,168,76,0.7); margin-top:0.2rem; }
+
+  .connector-down { width:2px; height:40px; background:linear-gradient(180deg,var(--gold) 0%,rgba(201,168,76,0.4) 100%); margin:0 auto; }
+
+  .connector-branch { display:flex; align-items:flex-start; justify-content:center; position:relative; width:100%; }
+  .connector-branch::before { content:''; position:absolute; top:0; left:25%; width:50%; height:2px; background:rgba(201,168,76,0.3); }
+
+  .branch-col { display:flex; flex-direction:column; align-items:center; flex:1; max-width:340px; padding:0 0.75rem; }
+  .branch-col .connector-down-short { width:2px; height:28px; background:rgba(201,168,76,0.35); }
+
+  .layer-node { width:100%; border-radius:4px; padding:1rem 1.2rem; cursor:pointer; transition:all 0.25s; position:relative; border:1px solid; }
+  .layer-node:hover { transform:translateY(-2px); }
+  .layer-node.constitutive { background:linear-gradient(135deg,#141414,#1e1e1e); border-color:rgba(245,240,232,0.2); }
+  .layer-node.primary { background:linear-gradient(135deg,#0d1f14,#122a1a); border-color:rgba(100,180,120,0.4); }
+  .layer-node.secondary { background:linear-gradient(135deg,#0d1520,#102030); border-color:rgba(100,140,200,0.4); }
+  .layer-node.complementary { background:linear-gradient(135deg,#1a0d2a,#221535); border-color:rgba(160,120,200,0.4); }
+
+  .node-tag { font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; opacity:0.7; margin-bottom:0.4rem; }
+  .constitutive .node-tag { color:rgba(245,240,232,0.7); }
+  .primary .node-tag { color:#7dc89a; }
+  .secondary .node-tag { color:#8ab0e0; }
+  .complementary .node-tag { color:#c0a0e0; }
+
+  .node-title { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:600; margin-bottom:0.25rem; }
+  .constitutive .node-title { color:var(--parchment); }
+  .primary .node-title { color:#a8e0b8; }
+  .secondary .node-title { color:#a8c4f0; }
+  .complementary .node-title { color:#d0b8f0; }
+
+  .node-arabic-small { font-size:1rem; opacity:0.6; margin-bottom:0.4rem; }
+
+  .node-weight { display:inline-block; font-size:0.72rem; padding:0.15rem 0.5rem; border-radius:2px; font-family:'Cinzel',serif; letter-spacing:0.08em; margin-top:0.3rem; }
+  .weight-yaqin { background:rgba(201,168,76,0.15); color:var(--gold); border:1px solid rgba(201,168,76,0.3); }
+  .weight-zann { background:rgba(100,140,200,0.12); color:#8ab0e0; border:1px solid rgba(100,140,200,0.25); }
+  .weight-condition { background:rgba(245,240,232,0.06); color:rgba(245,240,232,0.6); border:1px solid rgba(245,240,232,0.15); }
+
+  .expand-hint { position:absolute; top:0.75rem; right:0.85rem; width:20px; height:20px; border:1px solid rgba(245,240,232,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; color:rgba(245,240,232,0.4); transition:all 0.2s; }
+  .layer-node:hover .expand-hint { border-color:var(--gold); color:var(--gold); }
+  .layer-node.expanded .expand-hint { transform:rotate(45deg); border-color:var(--gold); color:var(--gold); }
+
+  .sub-nodes { display:none; width:100%; margin-top:0.5rem; padding-left:1rem; border-left:1px solid rgba(201,168,76,0.2); margin-left:0.5rem; }
+  .sub-nodes.open { display:block; }
+
+  .sub-node { padding:0.6rem 0.8rem; margin-top:0.5rem; border-radius:3px; border-left:2px solid; transition:background 0.2s; }
+  .primary .sub-node { border-left-color:rgba(100,180,120,0.5); background:rgba(100,180,120,0.04); }
+  .secondary .sub-node { border-left-color:rgba(100,140,200,0.5); background:rgba(100,140,200,0.04); }
+  .complementary .sub-node { border-left-color:rgba(160,120,200,0.5); background:rgba(160,120,200,0.04); }
+  .constitutive .sub-node { border-left-color:rgba(245,240,232,0.2); background:rgba(245,240,232,0.03); }
+  .sub-node:hover { background:rgba(201,168,76,0.06); }
+  .sub-node-title { font-family:'Cormorant Garamond',serif; font-size:0.9rem; font-weight:600; color:var(--parchment); margin-bottom:0.2rem; }
+  .sub-node-desc { font-size:0.8rem; color:rgba(245,240,232,0.55); line-height:1.5; }
+
+  .tier-item { display:flex; align-items:flex-start; gap:0.75rem; padding:0.6rem 0.8rem; margin-top:0.4rem; border-radius:3px; background:rgba(100,140,200,0.05); border:1px solid rgba(100,140,200,0.1); }
+  .tier-badge { font-family:'Cinzel',serif; font-size:0.6rem; letter-spacing:0.1em; padding:0.2rem 0.45rem; border-radius:2px; white-space:nowrap; flex-shrink:0; margin-top:0.1rem; }
+  .t1 { background:rgba(201,168,76,0.15); color:var(--gold); border:1px solid rgba(201,168,76,0.3); }
+  .t2 { background:rgba(100,140,200,0.15); color:#8ab0e0; border:1px solid rgba(100,140,200,0.3); }
+  .t3 { background:rgba(160,120,200,0.15); color:#c0a0e0; border:1px solid rgba(160,120,200,0.3); }
+  .tier-text { font-size:0.82rem; color:rgba(245,240,232,0.7); line-height:1.5; }
+  .tier-text strong { color:var(--parchment); font-weight:500; }
+
+  /* HIERARCHY TABLE */
+  .hier-table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+  .hier-table th { font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:0.12em; color:var(--gold); padding:0.75rem 1rem; text-align:left; border-bottom:1px solid rgba(201,168,76,0.3); background:rgba(201,168,76,0.05); }
+  .hier-table td { padding:0.85rem 1rem; border-bottom:1px solid rgba(245,240,232,0.06); vertical-align:top; color:rgba(245,240,232,0.8); line-height:1.6; }
+  .hier-table tr:hover td { background:rgba(201,168,76,0.03); }
+  .layer-pill { display:inline-block; font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:0.1em; padding:0.2rem 0.6rem; border-radius:2px; white-space:nowrap; }
+  .pill-const { background:rgba(245,240,232,0.08); color:rgba(245,240,232,0.7); border:1px solid rgba(245,240,232,0.15); }
+  .pill-primary { background:rgba(100,180,120,0.1); color:#7dc89a; border:1px solid rgba(100,180,120,0.25); }
+  .pill-secondary { background:rgba(100,140,200,0.1); color:#8ab0e0; border:1px solid rgba(100,140,200,0.25); }
+  .pill-comp { background:rgba(160,120,200,0.1); color:#c0a0e0; border:1px solid rgba(160,120,200,0.25); }
+
+  /* WEIGHTS */
+  .weight-scale { display:flex; align-items:flex-start; justify-content:center; gap:0; margin:2rem 0 3rem; }
+  .scale-item { flex:1; max-width:160px; text-align:center; padding:0.75rem 0.5rem; position:relative; }
+  .scale-dot { width:12px; height:12px; border-radius:50%; margin:0 auto 0.5rem; border:2px solid; }
+  .scale-line { position:absolute; top:calc(0.75rem + 6px); left:calc(50% + 6px); width:calc(100% - 12px); height:1px; background:linear-gradient(90deg,rgba(245,240,232,0.3),rgba(245,240,232,0.1)); }
+  .scale-item:last-child .scale-line { display:none; }
+  .scale-label { font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:0.1em; margin-bottom:0.25rem; }
+  .scale-arabic { font-size:0.9rem; opacity:0.6; margin-bottom:0.25rem; }
+  .scale-desc { font-size:0.72rem; color:rgba(245,240,232,0.45); line-height:1.4; }
+  .s-yaqin .scale-dot { background:var(--gold); border-color:var(--gold); box-shadow:0 0 8px rgba(201,168,76,0.5); }
+  .s-yaqin .scale-label { color:var(--gold); }
+  .s-zann .scale-dot { background:#8ab0e0; border-color:#8ab0e0; }
+  .s-zann .scale-label { color:#8ab0e0; }
+  .s-shakk .scale-dot { background:rgba(245,240,232,0.3); border-color:rgba(245,240,232,0.3); }
+  .s-shakk .scale-label { color:rgba(245,240,232,0.5); }
+  .s-wahm .scale-dot { background:#7a1f1f; border-color:#7a1f1f; opacity:0.7; }
+  .s-wahm .scale-label { color:rgba(200,100,100,0.8); }
+
+  .elevation-box { background:rgba(201,168,76,0.04); border:1px solid rgba(201,168,76,0.2); border-radius:4px; padding:1.5rem 2rem; margin:2rem 0; }
+  .elevation-title { font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.15em; color:var(--gold); margin-bottom:1rem; }
+  .elevation-steps { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; }
+  .elev-step { display:flex; gap:0.75rem; align-items:flex-start; }
+  .elev-num { font-family:'Cinzel',serif; font-size:1.2rem; color:rgba(201,168,76,0.4); line-height:1; flex-shrink:0; padding-top:0.1rem; }
+  .elev-text { font-size:0.83rem; color:rgba(245,240,232,0.65); line-height:1.55; }
+  .elev-text strong { color:var(--parchment); }
+
+  /* DEFINITIONS */
+  .def-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.25rem; }
+  .def-card { background:rgba(245,240,232,0.03); border:1px solid rgba(245,240,232,0.1); border-radius:4px; padding:1.4rem 1.5rem; transition:border-color 0.2s; }
+  .def-card:hover { border-color:rgba(201,168,76,0.3); }
+  .def-term { font-family:'Cinzel',serif; font-size:0.85rem; letter-spacing:0.1em; color:var(--gold); margin-bottom:0.3rem; }
+  .def-arabic { font-size:1.2rem; color:rgba(201,168,76,0.6); margin-bottom:0.6rem; }
+  .def-body { font-size:0.88rem; line-height:1.7; color:rgba(245,240,232,0.7); }
+  .def-body em { color:var(--parchment); font-style:italic; }
+
+  .section-header { font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.18em; color:var(--gold); opacity:0.7; margin-bottom:1.75rem; text-align:center; }
+
+  .ibn-quote { border-left:2px solid var(--gold); padding:0.8rem 1.2rem; margin:1rem 0; font-family:'Cormorant Garamond',serif; font-style:italic; color:rgba(245,240,232,0.7); font-size:0.95rem; line-height:1.7; }
+  .ibn-quote cite { display:block; margin-top:0.4rem; font-size:0.8rem; color:var(--gold); opacity:0.7; font-style:normal; font-family:'Cinzel',serif; letter-spacing:0.08em; }
+
+  .info-box { background:rgba(201,168,76,0.04); border:1px solid rgba(201,168,76,0.15); border-radius:4px; padding:1.4rem 1.5rem; margin-top:1.5rem; }
+  .info-box-title { font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:0.15em; color:rgba(245,240,232,0.5); margin-bottom:0.75rem; }
+  .info-box p { font-size:0.87rem; color:rgba(245,240,232,0.65); line-height:1.75; }
+
+  footer { text-align:center; padding:2rem; border-top:1px solid rgba(201,168,76,0.15); font-family:'Cormorant Garamond',serif; font-style:italic; color:rgba(245,240,232,0.3); font-size:0.85rem; }
+
+  @media (max-width:700px) {
+    .connector-branch { flex-direction:column; align-items:center; }
+    .connector-branch::before { display:none; }
+    .branch-col { max-width:100%; width:100%; }
+    .branch-col .connector-down-short { height:16px; }
+    .tabs { padding:0; }
+    .tab { padding:0.7rem 0.9rem; font-size:0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="arabic-header">العلم قال الله قال رسوله</div>
+  <h1>Athari Epistemological Framework<br><span style="font-weight:300;font-size:0.8em;opacity:0.8">A Structured Hierarchy of Knowledge in ʿAqīdah</span></h1>
+  <div class="subtitle">❧ Compiled from the methodology of the Salaf ❧</div>
+</header>
+
+<nav class="tabs">
+  <div class="tab active" onclick="switchTab('tree')">Epistemic Tree</div>
+  <div class="tab" onclick="switchTab('hierarchy')">Source Hierarchy</div>
+  <div class="tab" onclick="switchTab('weights')">Epistemic Weights</div>
+  <div class="tab" onclick="switchTab('definitions')">Key Terms</div>
+</nav>
+
+<main>
+
+<!-- TAB 1: TREE -->
+<div id="view-tree" class="view active">
+  <p class="tree-intro">Click any node to expand its detail. The tree reads top-down: from the constitutive ground of all knowledge, through the primary sources, into the secondary and complementary layers.</p>
+
+  <div class="tree-container">
+
+    <div class="tree-root" onclick="togglePanel('panel-root')">
+      <div class="node-label">KNOWLEDGE IN ʿAQĪDAH — اَلْعِلْمُ فِي الْعَقِيدَةِ</div>
+      <div class="node-arabic">Propositional certainty (yaqīn) about matters of dīn grounded in divine revelation</div>
+    </div>
+
+    <div id="panel-root" style="display:none;width:100%;max-width:620px;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:1.2rem 1.5rem;margin-top:0.5rem;font-size:0.85rem;color:rgba(245,240,232,0.7);line-height:1.7;">
+      <div class="ibn-quote">
+        "العلم قال الله قال رسوله — قال الصحابة ليس بالتمويه"
+        <cite>— Ibn al-Qayyim, al-Nūniyyah</cite>
+      </div>
+      Knowledge (ʿilm) is not identical to maʿrifah. ʿIlm is propositional certainty — you know <em style="color:var(--parchment)">that</em> something is the case. Maʿrifah is acquaintance — you know <em style="color:var(--parchment)">a thing</em>. The Athari definition restricts ʿilm proper to what is established with yaqīn through the sources Allah and His Messenger gave us, received through established transmission and recognized by the uncorrupted fiṭrah.
+    </div>
+
+    <div class="connector-down"></div>
+
+    <!-- CONSTITUTIVE -->
+    <div style="width:100%;max-width:420px;">
+      <div class="layer-node constitutive" onclick="toggleNode(this,'sub-const')">
+        <div class="expand-hint">+</div>
+        <div class="node-tag">Constitutive Layer — الطبقة التأسيسية</div>
+        <div class="node-title">Fiṭrah — الفِطْرَة</div>
+        <div class="node-arabic-small">Innate Human Constitution</div>
+        <span class="node-weight weight-condition">Precondition — Not a standalone source</span>
+      </div>
+      <div id="sub-const" class="sub-nodes">
+        <div class="sub-node constitutive">
+          <div class="sub-node-title">What fiṭrah does</div>
+          <div class="sub-node-desc">Makes knowledge reception possible. Does not generate ʿaqīdah content independently — it recognizes and resonates with truth delivered by the primary sources. It is the precondition of all knowledge, not an originator in the chain.</div>
+        </div>
+        <div class="sub-node constitutive">
+          <div class="sub-node-title">The corruption problem</div>
+          <div class="sub-node-desc">Individual fiṭrah-claims are not self-certifying. The ḥadīth "every child is born on fiṭrah but his parents make him a Jew or Christian" shows fiṭrah can be corrupted. Its deliverances are valid insofar as uncorrupted — and the standard for what counts as uncorrupted is set by the primary sources.</div>
+        </div>
+        <div class="sub-node constitutive">
+          <div class="sub-node-title">Polemical function</div>
+          <div class="sub-node-desc">When an opponent says a ẓāhir reading "is repugnant to reason," the Athari responds: the uncorrupted fiṭrah finds no repugnance here. Fiṭrah is a resonance-test against corrupted claims — not a veto on primary sources.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector-down"></div>
+
+    <!-- PRIMARY -->
+    <div style="width:100%;max-width:520px;">
+      <div class="layer-node primary" onclick="toggleNode(this,'sub-primary')">
+        <div class="expand-hint">+</div>
+        <div class="node-tag">Primary Sources — المصادر الأصلية</div>
+        <div class="node-title">Qurʾān & Sunnah — القُرْآن وَالسُّنَّة</div>
+        <div class="node-arabic-small">The originating sources of ʿaqīdah content</div>
+        <span class="node-weight weight-yaqin">Originates ʿaqīdah content — Yaqīn</span>
+      </div>
+      <div id="sub-primary" class="sub-nodes">
+        <div class="sub-node primary">
+          <div class="sub-node-title">Qurʾān — القرآن</div>
+          <div class="sub-node-desc">The primary primary source. Every ʿaqīdah position traces back here or to the Sunnah. Its ẓāhir meaning is authoritative; taʾwīl requires evidence from within the same primary tier.</div>
+        </div>
+        <div class="sub-node primary">
+          <div class="sub-node-title">Sunnah Mutawātir — السنة المتواترة</div>
+          <div class="sub-node-desc">Narrations transmitted by so many independent chains that fabrication is rationally impossible. Produce yaqīn directly from the isnād itself, without requiring secondary reception.</div>
+        </div>
+        <div class="sub-node primary" onclick="switchTab('weights')" style="cursor:pointer">
+          <div class="sub-node-title">Sunnah Āḥād — السنة الآحادية ↗</div>
+          <div class="sub-node-desc">Single-chain narrations. Baseline: ẓann. Imam al-Bukhārī established (contra ahl al-raʾy) that khabar āḥād is a valid source of knowledge. Can be elevated to yaqīn through the secondary reception mechanism. Click to see Epistemic Weights tab.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector-down"></div>
+
+    <!-- BRANCH -->
+    <div class="connector-branch" style="width:100%;">
+
+      <!-- SECONDARY -->
+      <div class="branch-col">
+        <div class="connector-down-short"></div>
+        <div class="layer-node secondary" style="width:100%" onclick="toggleNode(this,'sub-secondary')">
+          <div class="expand-hint">+</div>
+          <div class="node-tag">Secondary Sources — المصادر التبعية</div>
+          <div class="node-title">The Three Blessed Generations</div>
+          <div class="node-arabic-small">القُرُون الثَّلاثَة المُفَضَّلَة</div>
+          <span class="node-weight weight-yaqin">Yaqīn (Ijmāʿ) → Ẓann (Individual)</span>
+        </div>
+        <div id="sub-secondary" class="sub-nodes" style="border-left-color:rgba(100,140,200,0.3)">
+          <div style="font-size:0.78rem;color:rgba(245,240,232,0.45);padding:0.4rem 0.8rem;font-family:'Cormorant Garamond',serif;font-style:italic;">"خير الناس قرني ثم الذين يلونهم ثم الذين يلونهم" — Primary source establishes a gradient of trust within this tier</div>
+          <div class="tier-item">
+            <div class="tier-badge t1">TIER 1</div>
+            <div class="tier-text"><strong>Ṣaḥābah — الصحابة</strong><br>Received revelation directly. Their ijmāʿ in ʿaqīdah reaches yaqīn. Established by Qurʾān 9:100. Highest human epistemic authority.</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-badge t2">TIER 2</div>
+            <div class="tier-text"><strong>Tābiʿūn — التابعون</strong><br>Received from the Ṣaḥābah directly. Their unanimous position approaches yaqīn and is circumstantial proof of Ṣaḥābah reception. Transmission rides on Tier 1 weight.</div>
+          </div>
+          <div class="tier-item">
+            <div class="tier-badge t3">TIER 3</div>
+            <div class="tier-text"><strong>Atbāʿ al-Tābiʿīn — أتباع التابعين</strong><br>Third generation. Individual statements: weighted ẓann. Near-ijmāʿ of this tier is a key factor in elevating āḥād narrations to yaqīn when combined with Tiers 1–2 and absence of dissent.</div>
+          </div>
+          <div class="sub-node secondary" style="margin-top:0.8rem">
+            <div class="sub-node-title">Three functions of secondary sources</div>
+            <div class="sub-node-desc"><strong>1. Transmission</strong> — carrying the primary sources to us intact.<br><strong>2. Interpretation</strong> — the most authoritative tafsīr of what the primary sources mean.<br><strong>3. Elevation</strong> — their reception of an āḥād narration is the primary mechanism by which it rises from ẓann to yaqīn.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPLEMENTARY -->
+      <div class="branch-col">
+        <div class="connector-down-short"></div>
+        <div class="layer-node complementary" style="width:100%" onclick="toggleNode(this,'sub-comp')">
+          <div class="expand-hint">+</div>
+          <div class="node-tag">Complementary Sources — المصادر المكمِّلة</div>
+          <div class="node-title">ʿAql & Fiṭrah (operative)</div>
+          <div class="node-arabic-small">العَقْل وَالفِطْرَة العَمَلِيَّة</div>
+          <span class="node-weight weight-zann">Assists Reception — Does Not Originate</span>
+        </div>
+        <div id="sub-comp" class="sub-nodes" style="border-left-color:rgba(160,120,200,0.3)">
+          <div class="sub-node complementary">
+            <div class="sub-node-title">ʿAql — العقل</div>
+            <div class="sub-node-desc">The instrument of inference and reception. Does not generate ʿaqīdah content independently — the Mutakallimūn's error was making it a primary source. Its role: receive, infer within the space primary sources open, and corroborate āḥād narrations as part of the elevation mechanism.</div>
+          </div>
+          <div class="sub-node complementary">
+            <div class="sub-node-title">Fiṭrah (operative) — الفطرة السليمة</div>
+            <div class="sub-node-desc">In its operative role, fiṭrah recognizes established truths as resonant and non-repugnant. It is a corroborating witness, not a judge. Its testimony contributes to the elevation mechanism for āḥād narrations.</div>
+          </div>
+          <div class="sub-node complementary">
+            <div class="sub-node-title">The critical limit</div>
+            <div class="sub-node-desc">Neither ʿaql nor fiṭrah can override or taʾwīl a primary source. When ʿaql appears to conflict with naql, the error is in the deployment of ʿaql — not in the naql. This is the Athari line against Muʿtazilah and Ashāʿirah.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: HIERARCHY TABLE -->
+<div id="view-hierarchy" class="view">
+  <p class="section-header">SOURCE HIERARCHY AT A GLANCE</p>
+  <table class="hier-table">
+    <thead>
+      <tr>
+        <th>Layer</th><th>Source</th><th>Arabic</th><th>Function</th><th>Epistemic Weight</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="layer-pill pill-const">Constitutive</span></td>
+        <td>Fiṭrah</td>
+        <td style="font-size:1.1rem;opacity:0.7">الفطرة</td>
+        <td>Precondition of all knowledge reception; recognizes truth from sources; calibrated by primary sources</td>
+        <td><span class="node-weight weight-condition">Enabling condition</span></td>
+      </tr>
+      <tr>
+        <td><span class="layer-pill pill-primary">Primary</span></td>
+        <td>Qurʾān</td>
+        <td style="font-size:1.1rem;opacity:0.7">القرآن</td>
+        <td>Originates ʿaqīdah content; ẓāhir meaning authoritative</td>
+        <td><span class="node-weight weight-yaqin">Yaqīn — Certain</span></td>
+      </tr>
+      <tr>
+        <td><span class="layer-pill pill-primary">Primary</span></td>
+        <td>Sunnah (Mutawātir)</td>
+        <td style="font-size:1.1rem;opacity:0.7">السنة المتواترة</td>
+        <td>Originates ʿaqīdah content; yaqīn from isnād alone</td>
+        <td><span class="node-weight weight-yaqin">Yaqīn — Certain</span></td>
+      </tr>
+      <tr>
+        <td><span class="layer-pill pill-primary">Primary</span></td>
+        <td>Sunnah (Āḥād)</td>
+        <td style="font-size:1.1rem;opacity:0.7">السنة الآحادية</td>
+        <td>Originates content; requires elevation mechanism for yaqīn in ʿaqīdah</td>
+        <td><span class="node-weight weight-zann">Ẓann → Yaqīn (via elevation)</span></td>
+      </tr>
+      <tr>
+        <td><span class="layer-pill pill-secondary">Secondary T1</span></td>
+        <td>Ijmāʿ al-Ṣaḥābah</td>
+        <td style="font-size:1.1rem;opacity:0.7">إجماع الصحابة</td>
+        <td>Most authoritative interpretation of primary sources; established by Qurʾān 9:100</td>
+        <td><span class="node-weight weight-yaqin">Yaqīn — Near-Primary</span></td>
+      </tr>
+      <tr>
+        <td><span class="layer-pill pill-secondary">Secondary T2</span></td>
+        <td>Ijmāʿ al-Tābiʿūn</td>
+        <td style="font-size:1.1rem;opacity:0.7">إجماع التابعين</td>
+        <td>Strong evidence of Ṣaḥābah position; circumstantial proof of T1 reception</td>
+        <td><span class="node-weight weight-yaqin">Approaches Yaqīn</span></td>
+      </tr>
+      <tr>
+        <td><span class="layer-pill pill-secondary">Secondary T3</span></td>
+        <td>Ijmāʿ Atbāʿ al-Tābiʿīn</td>
+        <td style="font-size:1.1rem;opacity:0.7">إجماع أتباع التابعين</td>
+        <td>Corroborative; near-ijmāʿ at this tier is a key elevation factor for āḥād</td>
+        <td><span class="node-weight weight-zann">Strong Ẓann → Yaqīn (in elevation)</span></td>
+      </tr>
+      <tr>
+        <td><span class="layer-pill pill-secondary">Secondary</span></td>
+        <td>Individual Salaf Statement</td>
+        <td style="font-size:1.1rem;opacity:0.7">قول العالم</td>
+        <td>Weight increases with seniority and absence of peer dissent</td>
+        <td><span class="node-weight weight-zann">Weighted Ẓann</span></td>
+      </tr>
+      <tr>
+        <td><span class="layer-pill pill-comp">Complementary</span></td>
+        <td>ʿAql</td>
+        <td style="font-size:1.1rem;opacity:0.7">العقل</td>
+        <td>Instrument of reception and inference; corroborates; does not originate</td>
+        <td><span class="node-weight weight-condition">Corroborative — Instrumental</span></td>
+      </tr>
+      <tr>
+        <td><span class="layer-pill pill-comp">Complementary</span></td>
+        <td>Fiṭrah (operative)</td>
+        <td style="font-size:1.1rem;opacity:0.7">الفطرة السليمة</td>
+        <td>Recognizes; resonates; contributes to elevation when content is non-repugnant</td>
+        <td><span class="node-weight weight-condition">Corroborative — Recognition</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="info-box" style="margin-top:2rem">
+    <div class="info-box-title">FOUNDATIONAL PRINCIPLE</div>
+    <p>Secondary sources derive their authority <em style="color:var(--parchment)">from</em> the primary sources — not alongside them. The Qurʾān establishes the Companions as authoritative (9:100); the ḥadīth establishes the three generations as the best. This means their authority is <em style="color:var(--parchment)">interpretive and transmissive</em>, not originative. They cannot produce new ʿaqīdah content from themselves — their function is to give us the most reliable access to what the primary sources mean.</p>
+  </div>
+</div>
+
+<!-- TAB 3: WEIGHTS -->
+<div id="view-weights" class="view">
+  <p class="section-header">EPISTEMIC WEIGHT SCALE</p>
+
+  <div class="weight-scale">
+    <div class="scale-item s-yaqin">
+      <div class="scale-dot"></div><div class="scale-line"></div>
+      <div class="scale-label">YAQĪN</div>
+      <div class="scale-arabic">يَقِين</div>
+      <div class="scale-desc">Certainty. No doubt admitted. The required standard for ʿaqīdah positions.</div>
+    </div>
+    <div class="scale-item s-zann">
+      <div class="scale-dot"></div><div class="scale-line"></div>
+      <div class="scale-label">ẒANN</div>
+      <div class="scale-arabic">ظَنّ</div>
+      <div class="scale-desc">Preponderant probability. Sufficient for fiqh; insufficient alone for ʿaqīdah.</div>
+    </div>
+    <div class="scale-item s-shakk">
+      <div class="scale-dot"></div><div class="scale-line"></div>
+      <div class="scale-label">SHAKK</div>
+      <div class="scale-arabic">شَكّ</div>
+      <div class="scale-desc">Equal doubt. Neither side preponderates.</div>
+    </div>
+    <div class="scale-item s-wahm">
+      <div class="scale-dot"></div>
+      <div class="scale-label">WAHM</div>
+      <div class="scale-arabic">وَهْم</div>
+      <div class="scale-desc">Weaker than probability. Mere supposition.</div>
+    </div>
+  </div>
+
+  <div class="elevation-box">
+    <div class="elevation-title">THE ĀḤĀD ELEVATION MECHANISM — Ibn Taymiyyah's Framework</div>
+    <p style="font-size:0.83rem;color:rgba(245,240,232,0.55);margin-bottom:1rem;line-height:1.6;">A khabar āḥād enters the framework at ẓann. It rises to yaqīn when the following conditions are present. The more conditions met, the stronger the elevation.</p>
+    <div class="elevation-steps">
+      <div class="elev-step">
+        <div class="elev-num">①</div>
+        <div class="elev-text"><strong>Secondary Tier Reception</strong> — Multiple scholars from the three generations affirm without rejection. Near-ijmāʿ of Tier 3 is especially powerful.</div>
+      </div>
+      <div class="elev-step">
+        <div class="elev-num">②</div>
+        <div class="elev-text"><strong>Polemical Deployment</strong> — A major figure actively uses the narration as ḥujjah against a denier. Signals the narration had reached proof-level certainty in their judgment.</div>
+      </div>
+      <div class="elev-step">
+        <div class="elev-num">③</div>
+        <div class="elev-text"><strong>Absence of Salaf Dissent</strong> — No scholar from the three generations is recorded as rejecting it. Silence from major critics is itself evidence.</div>
+      </div>
+      <div class="elev-step">
+        <div class="elev-num">④</div>
+        <div class="elev-text"><strong>Fiṭrah Resonance</strong> — Content is not repugnant to the uncorrupted fiṭrah; it fits coherently within what is known about Allah from primary sources.</div>
+      </div>
+      <div class="elev-step">
+        <div class="elev-num">⑤</div>
+        <div class="elev-text"><strong>ʿAql Corroboration</strong> — Rational inference does not contradict the narration's content. ʿAql confirms — it does not override.</div>
+      </div>
+      <div class="elev-step">
+        <div class="elev-num">⑥</div>
+        <div class="elev-text"><strong>Iʿtiḍād — Multiple Weak Chains</strong> — Several ḍaʿīf isnāds pointing to the same matn combine through mutual strengthening to elevate the narration collectively.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-box-title">CRITICAL DISTINCTION — TWO SEPARATE QUESTIONS</div>
+    <p><strong style="color:var(--parchment)">Question 1 — Isnād question:</strong> Is the chain of transmission ṣaḥīḥ by rijāl standards?<br><br>
+    <strong style="color:var(--parchment)">Question 2 — Epistemic question:</strong> Is the <em style="color:var(--parchment)">content</em> of this narration established as a valid creedal position?<br><br>
+    These are not the same question. A narration can have a weak isnād and still have its content established through the elevation mechanism. The error of "ḍaʿīf isnād = no affirmation in ʿaqīdah" is an isnād-only framework that cuts the elevation mechanism entirely — and in doing so implicitly overrides the authority of every scholar of the three generations who affirmed that narration.</p>
+  </div>
+</div>
+
+<!-- TAB 4: DEFINITIONS -->
+<div id="view-definitions" class="view">
+  <p class="section-header">KEY EPISTEMIC TERMS</p>
+  <div class="def-grid">
+    <div class="def-card">
+      <div class="def-term">ʿILM</div><div class="def-arabic">عِلْم</div>
+      <div class="def-body">Propositional knowledge — knowing <em>that</em> something is the case. In the Athari definition: propositional certainty (yaqīn) about matters of dīn, grounded in what Allah said and what His Messenger said, received through established transmission, and recognized by the uncorrupted fiṭrah.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">MAʿRIFAH</div><div class="def-arabic">مَعْرِفَة</div>
+      <div class="def-body">Acquaintance-knowledge — knowing <em>a thing</em>, recognizing it. Not a weaker grade of ʿilm — a different <em>kind</em> of knowing. Allah is called al-ʿAlīm, not al-ʿĀrif. ʿIlm is the grander propositional term; maʿrifah is experiential recognition.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">YAQĪN</div><div class="def-arabic">يَقِين</div>
+      <div class="def-body">Certainty. The highest epistemic grade. The standard required for ʿaqīdah positions. Produced directly by the Qurʾān, mutawātir Sunnah, and ijmāʿ al-Ṣaḥābah. Āḥād narrations can also reach yaqīn through the elevation mechanism.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">ẒANN</div><div class="def-arabic">ظَنّ</div>
+      <div class="def-body">Preponderant probability. More likely than not. Sufficient for fiqh rulings; insufficient alone for ʿaqīdah. The baseline epistemic grade of a khabar āḥād before the elevation mechanism is applied.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">KHABAR</div><div class="def-arabic">خَبَر</div>
+      <div class="def-body">Report, narration. The primary vehicle of ʿilm in the Athari framework. Both the Qurʾān and the Sunnah are khabar from Allah and His Messenger. ʿAql is not khabar — it is an instrument for receiving and inferring from khabar.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">MUTAWĀTIR</div><div class="def-arabic">مُتَوَاتِر</div>
+      <div class="def-body">A narration transmitted by so many independent chains that fabrication is rationally impossible. Produces yaqīn directly from the isnād itself. The strongest grade of Sunnah narration.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">ĀḤĀD</div><div class="def-arabic">آحَاد</div>
+      <div class="def-body">A narration transmitted through one or few chains. Baseline: ẓann. Imam al-Bukhārī established (contra ahl al-raʾy) that khabar āḥād is a valid source of knowledge and can give certainty when the elevation conditions are met.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">IʿTIḌĀD</div><div class="def-arabic">اِعْتِضَاد</div>
+      <div class="def-body">Mutual strengthening of narrations. Multiple weak (ḍaʿīf) chains pointing to the same content collectively produce a stronger epistemic grade than any one chain alone. One of the six conditions in the āḥād elevation mechanism.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">FIṬRAH</div><div class="def-arabic">فِطْرَة</div>
+      <div class="def-body">Innate human constitution. Functions on two levels: (1) constitutive condition — precondition of all knowledge reception; (2) operative corroborator — recognizing truth delivered by primary sources. Does not generate ʿaqīdah content but contributes to the elevation of āḥād narrations.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">ʿAQL</div><div class="def-arabic">عَقْل</div>
+      <div class="def-body">Reason, intellect. The instrument of reception and inference. Its Athari role: receive khabar, infer within the space primary sources open, and corroborate. Does not originate ʿaqīdah content. When ʿaql appears to conflict with naql, the error is in the deployment of ʿaql.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">IJMĀA</div><div class="def-arabic">إِجْمَاع</div>
+      <div class="def-body">Consensus. Most important form in ʿaqīdah: ijmāʿ al-Ṣaḥābah (Tier 1), which approaches yaqīn. Ijmāʿ al-salaf is best understood as the highest-grade interpretive evidence of what the primary sources mean — not a floating fourth source.</div>
+    </div>
+    <div class="def-card">
+      <div class="def-term">NAQL</div><div class="def-arabic">نَقْل</div>
+      <div class="def-body">Transmitted text — the Qurʾān and Sunnah as bodies of transmitted revelation. Contrasted with ʿaql. The Athari position: when naql and ʿaql appear to conflict, correct ʿaql will always agree with correct naql. The apparent conflict always reveals an error on the side of ʿaql.</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  العلم قال الله قال رسوله — قال الصحابة ليس بالتمويه
+  <br><span style="font-size:0.75rem;opacity:0.6;font-family:'Cinzel',serif;letter-spacing:0.1em;">Athari Epistemological Framework — ʿAqīdah Methodology</span>
+</footer>
+
+<script>
+function switchTab(id) {
+  const ids = ['tree','hierarchy','weights','definitions'];
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ids[i]===id));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleNode(el, subId) {
+  el.classList.toggle('expanded');
+  const sub = document.getElementById(subId);
+  sub.classList.toggle('open');
+}
+function togglePanel(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display==='none' ? 'block' : 'none';
+}
+</script>
+</body>
+</html>
